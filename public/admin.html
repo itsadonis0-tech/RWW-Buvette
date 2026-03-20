@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Buvette RWW</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Login screen -->
+  <div id="login-screen" class="login-container">
+    <h1>ADMIN</h1>
+    <form class="login-form" id="login-form">
+      <input type="password" class="input" id="password-input" placeholder="Mot de passe" autocomplete="current-password">
+      <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">Connexion</button>
+      <p class="error-msg" id="login-error"></p>
+    </form>
+  </div>
+
+  <!-- Admin dashboard -->
+  <div id="admin-dashboard" class="admin-body hidden">
+    <div class="admin-header">
+      <h1>ADMIN</h1>
+      <button class="btn btn-outline btn-sm" id="logout-btn">Déconnexion</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="categories">Catégories</button>
+      <button class="admin-tab" data-tab="products">Produits</button>
+    </div>
+
+    <!-- Categories tab -->
+    <div id="tab-categories">
+      <div class="admin-section">
+        <div class="admin-section-title">
+          <span>Catégories</span>
+        </div>
+        <div class="admin-list" id="categories-list"></div>
+        <div class="add-form" id="add-category-form">
+          <div class="add-form-row">
+            <input type="text" class="input" id="new-cat-name" placeholder="Nom de la catégorie">
+            <input type="text" class="input" id="new-cat-emoji" placeholder="Emoji" style="max-width:70px;">
+            <button class="btn btn-gold btn-sm" id="add-cat-btn">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products tab -->
+    <div id="tab-products" class="hidden">
+      <div class="admin-section">
+        <div class="admin-section-title">
+          <span>Produits</span>
+        </div>
+        <div style="margin-bottom:12px;">
+          <select class="input" id="filter-category" style="width:100%;">
+            <option value="">Toutes les catégories</option>
+          </select>
+        </div>
+        <div class="admin-list" id="products-list"></div>
+        <div class="add-form" id="add-product-form">
+          <label style="color:rgba(255,255,255,0.5);font-size:12px;margin-bottom:4px;">Catégorie :</label>
+          <div class="cat-picker" id="new-prod-cat-picker"></div>
+          <input type="hidden" id="new-prod-cat" value="">
+          <div class="add-form-row">
+            <input type="text" class="input" id="new-prod-name" placeholder="Nom du produit">
+          </div>
+          <div class="add-form-row">
+            <input type="number" class="input" id="new-prod-price" placeholder="Prix (€)" step="0.01" min="0">
+            <input type="text" class="input" id="new-prod-note" placeholder="Note (opt.)">
+          </div>
+          <button class="btn btn-gold" id="add-prod-btn" style="align-self:flex-start;">Ajouter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit modal -->
+  <div id="edit-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 id="modal-title">Modifier</h2>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" id="modal-cancel">Annuler</button>
+        <button class="btn btn-gold btn-sm" id="modal-save">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

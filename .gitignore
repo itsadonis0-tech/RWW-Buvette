@@ -1,0 +1,4 @@
+node_modules/
+buvette.db
+.env
+.DS_Store
